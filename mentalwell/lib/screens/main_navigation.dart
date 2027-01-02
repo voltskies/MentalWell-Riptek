@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_colors.dart';
+import 'drawing_screen.dart';
 import 'home_screen.dart';
 import 'journal_screen.dart';
 import 'meditation_screen.dart';
@@ -24,6 +25,7 @@ class _MainNavigationState extends State<MainNavigation> {
         children: const [
           HomeScreen(),
           JournalScreen(),
+          DrawingScreen(),
           MeditationScreen(),
           ProfileScreen(),
         ],
@@ -43,6 +45,11 @@ class _MainNavigationState extends State<MainNavigation> {
             icon: Icon(Icons.book_outlined),
             selectedIcon: Icon(Icons.book_rounded, color: AppColors.primary),
             label: 'Journal',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.brush_outlined),
+            selectedIcon: Icon(Icons.brush_rounded, color: AppColors.primary),
+            label: 'Draw',
           ),
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),

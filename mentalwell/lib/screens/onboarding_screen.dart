@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../core/app_colors.dart';
 import 'main_navigation.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -8,75 +7,76 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.backgroundTop, AppColors.background],
-            stops: [0, 0.6],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              children: [
-                const Spacer(),
-                Container(
-                  height: 260,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(32),
-                  ),
-                  child: const Icon(
-                    Icons.self_improvement_rounded,
-                    size: 110,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 40),
-                const Text(
-                  'Take a Breath,\nTrack Your Mind',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    height: 1.25,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Check in with your feelings, build calm daily habits, and reflect at your own pace.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.white,
-                    height: 1.5,
-                  ),
-                ),
-                const Spacer(),
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const MainNavigation(),
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: AppColors.primary,
-                  ),
-                  child: const Text('Get Started'),
-                ),
-                const SizedBox(height: 12),
-              ],
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const MainNavigation()),
+          );
+        },
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              'assets/images/mental_health_intro.png',
+              fit: BoxFit.cover,
             ),
-          ),
+            Positioned(
+              left: 24,
+              top: 0,
+              bottom: 0,
+              right: 24,
+              child: SafeArea(
+                child: Align(
+                  alignment: const Alignment(-0.15, 0.08),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'mental',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 72,
+                          height: 0.82,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: -4,
+                        ),
+                      ),
+                      const Text(
+                        'health.',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 72,
+                          height: 0.82,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: -4,
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      const Text(
+                        'STOP SILENT',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 34,
+                          height: 1,
+                          fontWeight: FontWeight.w300,
+                          letterSpacing: 0,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const Icon(
+                        Icons.arrow_forward_rounded,
+                        color: Colors.white,
+                        size: 62,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
